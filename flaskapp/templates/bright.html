@@ -1,0 +1,16 @@
+﻿{% extends "bootstrap/base.html" %}
+{% import "bootstrap/wtf.html" as wtf %}
+{% block title %}Изменение яркости{% endblock %}
+{% block content %}
+{{ wtf.quick_form(form, method='post',
+                  enctype="multipart/form-data", action="bright") }}
+{% if image_name %}
+  <h2>Результат:</h2>
+  <img src="{{ image_name }}" class="img-rounded" width="224" height="224" />
+  <h2>Гистограммы распределения цветов:</h2>
+  <img src="{{ hist_before }}" />
+  <img src="{{ hist_after }}" />
+{% else %}
+  <p>Загрузите изображение и укажите уровень яркости.</p>
+{% endif %}
+{% endblock %}
